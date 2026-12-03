@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-mulish), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-source-code), ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #101310;
+  --color-vibrant-green: #12B76A;
+  --color-deep-green: #006D3C;
+  --color-soft-green: #C2FFD1;
+  --color-reward-yellow: #FFD84D;
+  --color-soft-yellow: #FFF0C8;
+  --color-surface-low: #F6F8F6;
+  --color-surface-container: #F0F1EC;
+  --color-border-hairline: #E1E3DE;
+  --color-text-secondary: #454844;
+  --color-text-muted: #757873;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #ffffff;
+  color: #101310;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #ffffff;
+  color: #101310;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native <dialog> scroll containment & smooth top-layer entry */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  border: 1px solid #e1e3de;
+  border-radius: 24px;
+  padding: 0;
+  background: #ffffff;
+  color: #101310;
+  max-width: min(520px, calc(100vw - 2rem));
+  width: 100%;
+  box-shadow: 0 24px 64px rgba(16, 19, 16, 0.18);
+  transition:
+    opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    display 0.22s,
+    overlay 0.22s;
+  transition-behavior: allow-discrete;
+}
+
+dialog::backdrop {
+  background: rgba(16, 19, 16, 0.56);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition:
+    opacity 0.22s ease-out,
+    display 0.22s,
+    overlay 0.22s;
+  transition-behavior: allow-discrete;
+}
+
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* Non-intrusive form validation styling */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: #ba1a1a;
+}
+
+/* Subtle pulse for live indicator — respects reduced motion */
+.live-pulse {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .live-pulse {
+    animation: pulse-ring 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+}
+
+@keyframes pulse-ring {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.45;
+  }
+}
